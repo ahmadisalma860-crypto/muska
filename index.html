@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🫀</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(165deg, #1a2421 0%, #121a17 50%, #0e1512 100%);
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Amiri', serif;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transition: opacity .8s ease;
+        }
+
+        body.show {
+            opacity: 1;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: url("https://www.transparenttextures.com/patterns/old-wall.png");
+            opacity: .06;
+            pointer-events: none;
+        }
+
+        .container {
+            width: 100%;
+            height: calc(100vh - 40px);
+            display: flex;
+            background: #1e2b27;
+            border: 1px solid rgba(168, 197, 180, 0.18);
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 
+                0 25px 50px -12px rgba(0, 0, 0, 0.6),
+                0 0 0 1px rgba(255, 255, 255, 0.03);
+        }
+
+        .container::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(200, 230, 210, 0.03), transparent 40%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .text {
+            width: 52%;
+            padding: 52px 58px;
+            overflow-y: auto;
+            line-height: 2.05;
+            font-size: 18.5px;
+            background: #243530;
+            color: #e4efe8;
+            scrollbar-width: none;
+            position: relative;
+            z-index: 2;
+        }
+
+        .text::-webkit-scrollbar {
+            display: none;
+        }
+
+        .text p {
+            color: #e4efe8;
+            margin-bottom: 1.5em;
+            letter-spacing: 0.2px;
+        }
+
+        .photo {
+            width: 48%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.82) contrast(1.08) saturate(0.85);
+            transition: transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .photo:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Music Button */
+        .music-btn {
+            position: fixed;
+            top: 28px;
+            left: 28px;
+            z-index: 100;
+            background: linear-gradient(135deg, #3d5c4e, #2a4036);
+            color: #f0f7f3;
+            border: 1px solid rgba(180, 210, 190, 0.22);
+            padding: 13px 26px;
+            border-radius: 50px;
+            font-size: 16.5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            transition: all 0.35s ease;
+            backdrop-filter: blur(4px);
+        }
+
+        .music-btn:hover {
+            transform: translateY(-3px);
+            background: linear-gradient(135deg, #4a6f5e, #345044);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Welcome Modal */
+        .welcome-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(8, 14, 12, 0.88);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 200;
+            opacity: 1;
+            transition: opacity 0.6s ease;
+            backdrop-filter: blur(8px);
+        }
+
+        .modal-content {
+            background: linear-gradient(160deg, #243530, #1e2b27);
+            border: 1px solid rgba(168, 197, 180, 0.25);
+            color: #e4efe8;
+            padding: 48px 56px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 440px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55);
+        }
+
+        .modal-content h2 {
+            color: #c5ddd0;
+            margin-bottom: 16px;
+            font-size: 27px;
+            font-weight: 700;
+        }
+
+        .modal-content p {
+            color: #b8d0c4;
+            font-size: 18.5px;
+            line-height: 1.85;
+            margin-bottom: 32px;
+        }
+
+        .modal-btn {
+            background: linear-gradient(135deg, #3d5c4e, #2a4036);
+            color: #f0f7f3;
+            border: none;
+            padding: 15px 48px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+        }
+
+        .modal-btn:hover {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, #4a6f5e, #345044);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            body {
+                padding: 12px;
+                overflow: auto;
+                display: block;
+            }
+
+            .container {
+                width: 100%;
+                min-height: calc(100vh - 24px);
+                height: auto;
+                display: flex;
+                flex-direction: column !important;
+                border-radius: 18px;
+            }
+
+            .photo {
+                width: 100% !important;
+                height: 420px;
+                order: 0;
+                flex-shrink: 0;
+            }
+
+            .photo img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center;
+            }
+
+            .text {
+                width: 100% !important;
+                height: auto;
+                overflow: visible;
+                padding: 32px 24px;
+                order: 1;
+                font-size: 17px;
+                line-height: 2.1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="text">
+            <p>مسکا، عزیز دلم، دختر زیبا 🤍</p>
+
+            <p>من را ببخش...<br>
+            بخاطر کوتاهی‌ام، بخاطر اینکه همچین روز خاصی را فراموش کردم.<br>
+            می‌دانم شاید گفتنِ «فراموش کردم» برایت کافی نباشد، و شاید خودم هم اگر جای تو بودم ناراحت می‌شدم؛ اما باور کن این فراموشی به هیچ عنوان به معنی کم‌رنگ شدن جایگاهت در قلبم نیست. برعکس، این روز برای من هم خاص است، شاید حتی بیشتر از چیزی که بتوانم با کلمات برایت توضیح بدهم. فقط نمی‌دانم چطور شد که از ذهنم رفت... و بابتش واقعاً از تو معذرت می‌خواهم. 🥺</p>
+
+            <p>گذشته از همه چیز،<br>
+            تولدت مبارک بهترینم. 🤍<br>
+            تولدت مبارک دختر زیبای خوش‌قلب و دوست‌داشتنی.<br>
+            امیدوارم سال جدید زندگی‌ات پر باشد از شادی‌هایی که هیچ غمی نتواند کم‌رنگشان کند، لبخندهایی که از ته دل باشند، موفقیت‌هایی که یکی پس از دیگری به سراغت بیایند و آدم‌هایی که قدر قلب مهربانت را بدانند.</p>
+
+            <p>امیدوارم این سال، شروع تمام خوشبختی‌هایی باشد که همیشه لیاقتش را داشتی.<br>
+            امیدوارم هر چیزی که آرزویش را داری، یک روز به زیباترین شکل ممکن وارد زندگی‌ات شود.<br>
+            و امیدوارم وقتی سال بعد به این روز نگاه می‌کنی، ببینی که چقدر بیشتر از چیزی که فکرش را می‌کردی خوشحال و موفق شده‌ای. 🥹✨</p>
+
+            <p>کاش می‌توانستم امروز کنارت باشم، بغلت کنم، از نزدیک در گوشت بگویم «تولدت مبارک» و تمام این حرف‌ها را به جای نوشتن، روبه‌رویت بگویم.<br>
+            کاش فاصله فقط یک کلمه بود و نه چیزی که این‌همه بین آدم‌هایی که دوست هم دارند، فاصله می‌اندازد.</p>
+
+            <p>اما متأسفانه شرایط زندگی ما را از هم دور کرده...<br>
+            با این حال، فاصله هیچ‌وقت نتوانسته خاطراتمان را از من بگیرد و امیدوارم هیچ‌وقت هم نتواند.</p>
+
+            <p>ان‌شاءالله یک روز برسد که دوباره کنار هم باشیم؛<br>
+            دست در دست هم، با همان خنده‌های قدیمی، با همان حرف‌های بی‌معنی و همان لحظه‌هایی که فقط خودمان معنی‌شان را می‌فهمیم.<br>
+            روزی برسد که بتوانیم دوباره تولدت را کنار هم جشن بگیریم و من تمام تحفه‌هایی را که این سال‌ها به خاطر دوری نتوانستم برایت بگیرم، یکی‌یکی جبران کنم. 🤍</p>
+
+            <p>چه خوب است که هر سال فرصتی دارم تا درباره تو و احساساتم نسبت به تو حرف بزنم.<br>
+            خودت می‌دانی که این کار را دوست دارم؛ اینکه بتوانم چیزی را که در قلبم است با کلمات برایت بیان کنم. شاید همیشه نتوانم درست بگویم، شاید بعضی وقت‌ها کلمات برای توضیح دادن احساسم کم بیاورند، اما همیشه دوست دارم بدانی که بودنت در زندگی من برایم باارزش است.</p>
+
+            <p>من هیچ‌وقت روزهایی را که کنار هم بودیم فراموش نمی‌کنم.<br>
+            نه خنده‌هایمان را، نه گریه‌هایمان را، نه حرف‌های طولانی‌مان را، نه لحظه‌هایی را که از شدت خنده نمی‌توانستیم خودمان را جمع کنیم.<br>
+            حتی آن کارهای احمقانه‌ای که شاید امروز با یادآوری‌شان بخواهیم زمین دهان باز کند و ما را ببلعد </p>
+
+            <p>خیلی از آن روزها هستند که شاید اگر می‌توانستم، از ذهنم پاکشان می‌کردم؛<br>
+            اما چون تو در تمام آن خاطرات حضور داری، هیچ‌کدامشان را نمی‌خواهم از دست بدهم.</p>
+
+            <p>چون خاطرات فقط اتفاق‌هایی نیستند که برایمان افتاده‌اند؛<br>
+            بخشی از آدم‌هایی هستند که ما را ساخته‌اند.<br>
+            و تو یکی از قشنگ‌ترین قسمت‌های خاطرات منی.</p>
+
+            <p>گاهی که به این فکر می‌کنم که چطور با هم آشنا شدیم، از کجا شروع کردیم و به کجا رسیدیم، واقعاً باورم نمی‌شود که این‌همه سال و این‌همه اتفاق را با هم پشت سر گذاشتیم.<br>
+            از دو آدمی که شاید هیچ‌وقت فکر نمی‌کردند روزی این‌قدر به هم نزدیک شوند، رسیدیم به جایی که امروز بخش بزرگی از خاطرات زندگی‌مان را با نام هم به یاد می‌آوریم.</p>
+
+            <p>و من واقعاً خوشحالم که آن دختر خوش‌شانسی بودم که توانست سال‌های سال دوست صمیمی تو باشد.<br>
+            خوشحالم که در بخشی از زندگی‌ات حضور داشتم و تو هم در بخش بزرگی از زندگی من حضور داشتی.</p>
+
+            <p>شاید زندگی ما را به جاهای مختلف ببرد، شاید فاصله‌ها بیشتر شوند، شاید هر کداممان روزی مشغول زندگی خودمان شویم و نتوانیم مثل گذشته هر روز کنار هم باشیم؛ اما امیدوارم هرجا که باشی، هرچقدر هم زمان بگذرد، همیشه یک گوشه از قلبت برای این دوستی و تمام خاطراتمان باقی بماند.</p>
+
+            <p>و اگر یک روز خیلی پیر شدیم و نشستیم از گذشته حرف زدیم، امیدوارم وقتی اسم من می‌آید، با لبخند بگویی:<br>
+            «آه... چه روزهایی داشتیم.» 🤍</p>
+
+            <p>مسکا، امیدوارم همیشه همان دختر خوش‌قلبی بمانی که من می‌شناسم.<br>
+            امیدوارم هیچ اتفاقی باعث نشود مهربانی‌ات را از دست بدهی و هیچ آدمی باعث نشود فکر کنی قلب خوب داشتن اشتباه است.</p>
+
+            <p>برای سال جدید زندگی‌ات از خدا فقط بهترین‌ها را می‌خواهم؛<br>
+            آرامش، سلامتی، عشق، موفقیت، خوشبختی و آدم‌هایی که واقعاً دوستت داشته باشند و قدر بودنت را بدانند.</p>
+
+            <p>و باز هم...<br>
+            با تمام وجودم می‌گویم:</p>
+
+            <p>تولدت مبارک مسکای عزیز دلم. 🎂🤍<br>
+            ببخش که دیر گفتم، اما هیچ‌وقت فکر نکن که دیر گفتنم از ارزش تو کم می‌کند.</p>
+
+            <p>دوستت دارم،<br>
+            برای تمام خاطراتی که با هم ساختیم،<br>
+            برای تمام خنده‌هایی که هنوز با یادآوری‌شان لبخند می‌زنم،<br>
+            و برای تمام سال‌هایی که امیدوارم هنوز فرصت داشته باشیم کنار هم بسازیم. 🤍</p>
+
+            <p>تولدت مبارک بهترینم.<br>
+            امیدوارم امسال، زیباترین فصل زندگی‌ات باشد. ✨</p>
+        </div>
+        
+        <div class="photo">
+            <img src="images/photo_2026-07-20_13-09-59.jpg" alt="عکس">
+        </div>
+    </div>
+
+    <button class="music-btn" id="musicBtn">
+        <i class="fas fa-music"></i> 
+        <span id="btnText">پخش آهنگ</span>
+    </button>
+
+    <div class="welcome-modal" id="welcomeModal">
+        <div class="modal-content">
+            <h2><i class="fas fa-birthday-cake" style="color:#8fbc9f; margin-left:10px;"></i> تولدت مبارک!</h2>
+            <p>ابتدا آهنگ را پخش کن تا حال و هوای نامه زیباتر بشه❤️</p>
+            <button class="modal-btn" id="startBtn">
+                <i class="fas fa-play-circle"></i> پخش آهنگ 
+            </button>
+        </div>
+    </div>
+
+    <audio id="music" loop>
+        <source src="music/Party.mp3" type="audio/mpeg">
+        مرورگر شما از پخش صدا پشتیبانی نمی‌کند.
+    </audio>
+
+    <script>
+        const musicBtn = document.getElementById('musicBtn');
+        const welcomeModal = document.getElementById('welcomeModal');
+        const startBtn = document.getElementById('startBtn');
+        const music = document.getElementById('music');
+
+        let isPlaying = false;
+
+        window.addEventListener("load", () => {
+            document.body.classList.add("show");
+            welcomeModal.style.display = "flex";
+        });
+
+        startBtn.addEventListener('click', () => {
+            welcomeModal.style.opacity = '0';
+            setTimeout(() => {
+                welcomeModal.style.display = 'none';
+            }, 600);
+            playMusic();
+        });
+
+        musicBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                pauseMusic();
+            } else {
+                playMusic();
+            }
+        });
+
+        function playMusic() {
+            music.play();
+            isPlaying = true;
+            musicBtn.innerHTML = `<i class="fas fa-pause"></i> <span>توقف آهنگ</span>`;
+        }
+
+        function pauseMusic() {
+            music.pause();
+            isPlaying = false;
+            musicBtn.innerHTML = `<i class="fas fa-music"></i> <span>پخش آهنگ</span>`;
+        }
+
+        document.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", function(e) {
+                if (this.target === "_blank" || this.href.startsWith("javascript:") || this.href === "#") return;
+                e.preventDefault();
+                document.body.style.opacity = "0";
+                setTimeout(() => {
+                    window.location.href = this.href;
+                }, 800);
+            });
+        });
+    </script>
+</body>
+</html>
